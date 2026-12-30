@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>XI Physics | Ahsan Haris</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#162644;font:16px/1.55 system-ui}header,main{width:min(1100px,92%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:20px 0}button,input{font:inherit;border:1px solid #d6deed;padding:11px 17px;border-radius:10px;background:white;color:inherit}button{cursor:pointer;font-weight:600}button:hover,.selected{border-color:#3755cc;background:#e9eeff}.brand{padding:0;border:none;background:none;font-size:19px;letter-spacing:-.6px}.brand b{background:#304cca;padding:7px 11px;color:white;border-radius:11px;margin-right:9px}small,label{font-size:14px;color:#51627e}section,article{background:white;border:1px solid #dfe5ef;border-radius:18px;padding:24px;margin-bottom:16px}.hero{background:#112654;color:white;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden}.hero svg{position:absolute;right:1%;top:0;height:100%;width:34%}.hero small{color:#9fede0;letter-spacing:2px;font-weight:700}h1,h2,h3,p{margin:8px 0 16px}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.045em;line-height:1.15}.hero p{color:#d7e3ff;max-width:63%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:16px;margin:16px 0 55px}article{display:flex;flex-direction:column;margin:0;padding:21px}h3{font-size:20px;line-height:1.3;flex:1}strong{color:#334fc1;font-size:14px}.primary{background:#304dcc;color:white;border-color:transparent}.primary:hover{background:#2039a8}.grid button{flex:1;padding:10px}.panel{max-width:780px;margin:0 auto 60px}.choice{display:block;text-align:left;width:100%;margin:12px 0;padding:17px}.good{color:#007256}.bad{color:#ae3030}progress{width:100%;accent-color:#3852cb;margin:20px 0}button:disabled{opacity:.45}input{width:min(100%,290px)}@media(max-width:670px){.hero svg{opacity:.13}.hero p{max-width:100%}.hero>*{position:relative}.hero svg{width:80%}section{padding:18px}header small{font-size:12px}}
-.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:10px}select{display:block;font:inherit;font-size:16px;border:1px solid #bac8de;padding:12px;border-radius:10px;background:white;color:inherit}summary{cursor:pointer;color:#304dcc}section{overflow-wrap:anywhere}</style>
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:10px}select{display:block;font:inherit;font-size:16px;border:1px solid #bac8de;padding:12px;border-radius:10px;background:white;color:inherit}summary{cursor:pointer;color:#304dcc}section{overflow-wrap:anywhere}.choice{border:1px solid #ccd5e4;border-radius:12px;font-weight:500}.choice strong{color:inherit;display:block;font-size:14px}.choice strong:empty{display:none}.right{background:#e6f7ef;border-color:#21865e;color:#075337}.wrong{background:#fff0ee;border-color:#cb5445;color:#992b20}.explain{padding:18px;border-radius:14px;margin:16px 0}.explain.open{background:#edf2ff}.explain li{margin:10px 0}.explain ol{padding-left:22px}.dots{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.dots button{padding:10px;min-width:46px}[aria-current=step]{outline:2px solid #304dcc;outline-offset:2px}.switch{display:flex;flex-wrap:wrap;gap:15px;margin:12px 0}.switch label{padding:12px;border:1px solid #ccd5e4;border-radius:10px;cursor:pointer;flex:1;min-width:180px}.switch label:has(:checked){background:#ebefff;border-color:#304dcc}.switch input{width:auto;accent-color:#304dcc}.switch b{color:#152752;font-size:17px}</style>
 <header><button class=brand onclick="home()"><b>∿</b>Ahsan Haris</button><small>CBSE &nbsp; / &nbsp; Class XI Physics</small></header><main id=app></main>
 <script>const bank=`Units and Measurements
 Which is an SI base unit?|Kilogram|Mass is a base quantity.|Which unit equals kg m s⁻²?|Newton|Force is mass times acceleration.|Joule|Pascal
@@ -261,6 +261,34 @@ continue
 }
 num('Compare two cases. The '+x+' becomes '+f+' times its initial value and the '+y+' becomes '+g+' times its initial value. What is the new '+z+' divided by its original value (nearest ratio)?',ratio,note+' Divide final by initial to cancel the constant. Ratio = '+f+'^('+a+') × '+g+'^('+b+') ≈ '+fmtN(ratio)+'.',2)
 }
+const base=qs.length-15
+const relation=inv[t]+' with K = '+kn+'.'
+const symbol=(str,X,Y,Z)=>str.replace(/([KXYZ²])(?=[KXYZ])/g,'$1 × ').replace(/[KXYZ]/g,c=>'('+({K:kn,X:fmtN(X),Y:fmtN(Y),Z:fmtN(Z)})[c]+')')
+const define='Let X represent '+x+', Y represent '+y+' and Z represent '+z+'.'
+const reasoning={
+p:'Multiply the two quantities and apply the constant factor.',
+d:'Divide X by Y before applying the constant factor.',
+s:'Square X, multiply by Y and apply the constant factor.',
+q:'Square X and divide by Y. Apply the constant factor.',
+i:'Square X in the denominator. Divide Y by this square and apply the constant factor.',
+r:'Multiply X by Y before taking the positive square root.',
+v:'Divide Y by X before taking the positive square root.'}
+qs[base][7]=[why,define,reasoning[t],relation]
+for(let h=1;h<=2;h++){
+ let v=h===1?'X':'Y'
+ qs[base+h][7]=[why,'Start with '+relation,steps[t],(h===1&&['s','q','i'].includes(t)?'Use the positive square root. ':'')+v+' = '+(h===1?ix:iy)+'.']
+}
+for(let j=0;j<9;j++){
+ let [X,Y]=pair(j),Z=calc(X,Y),out=j<4?'Z':j<7?'X':'Y',eq=j<4?inv[t].slice(4):j<7?ix:iy
+ let result=qs[base+3+j],suffix=unit(j<4?z:j<7?x:y)
+ let given=j<4?'X = '+fmtN(X)+', Y = '+fmtN(Y):'Z ≈ '+fmtN(Z)+', '+(j<7?'Y = '+fmtN(Y):'X = '+fmtN(X))
+ result[7]=[why,define+' '+given+'.','Use '+relation,j<4?reasoning[t]:steps[t]+' '+out+' = '+eq+'.','Substitute the values. '+out+' ≈ '+symbol(eq,X,Y,Z)+'.','The nearest answer is '+result[1]+(['count','ratio'].includes(suffix)?'':' '+suffix)+'.']
+}
+for(let [h,[f,g]] of [[2,3],[3,4],[4,2+(ch+m)%6]].entries()){
+ let result=qs[base+12+h],rx=fmtN(f**a),ry=fmtN(g**b),rz=fmtN(calc(f,g)/C)
+ let rule='Z = K × X^('+a+') × Y^('+b+'). Divide the new value by the original value to cancel K.'
+ result[7]=[why,define,rule,'The X factor is '+f+'^('+a+') ≈ '+rx+'.',...(h<2?['The Y factor is '+g+'^('+b+') ≈ '+ry+'.','Multiply the factors. New Z / original Z ≈ '+rx+' × '+ry+' ≈ '+rz+'.']:['Let R = new Y / original Y. Then R^('+b+') ≈ '+rz+' ÷ '+rx+' ≈ '+ry+'.','Raise both sides to the power '+(1/b)+'. R ≈ ('+ry+')^('+(1/b)+') ≈ '+g+'.'])]
+}
 })
 })
 </script><script>
@@ -275,10 +303,10 @@ let mode='',selectedType=-1,selectedLevel=-1
 function completed(i){return Array.from({length:10},(_,j)=>scores[i+'-'+j]).filter(n=>n!==undefined).length}
 function cards(term){document.querySelector('#grid').innerHTML=bank.map(({name},i)=>name.toLowerCase().includes(term.trim().toLowerCase())?`<article><div class=row><strong>${'CHAPTER '+String(i+1).padStart(2,'0')}</strong><small>${completed(i)} / 10 tests</small></div><h3>${name}</h3><div class=row><button onclick="notes(${i})">Revise</button><button class=primary onclick="hub(${i})">100 MCQs →</button></div></article>`:'').join('')||'No matching chapter.'}
 function hub(i){
-chapter=i;selectedType=selectedLevel=-1
-show(`<section><div class=row><strong>100 questions · 3 levels</strong><button onclick="notes(${i})">Revision notes</button></div><h3>Chapter tests</h3><p>10 minutes per test. Complete all ten to cover every question once.</p><div class=sets>${Array.from({length:10},(_,j)=>`<button onclick="testSet(${j})">Test ${j+1}<br><small>${i+'-'+j in scores?'Best '+scores[i+'-'+j]+'/10':'10 MCQs'}</small></button>`).join('')}</div></section>
-<section><h3>Focused practice</h3><p>Choose a level, a question type, or both. Practice scores are separate from chapter tests.</p>
-<div class=row><label>Difficulty<select onchange="selectedLevel=+this.value;pool()"><option value="-1">All levels</option>${levels.map((s,j)=>'<option value="'+j+'">'+s+'</option>').join('')}</select></label><label>Question type<select onchange="selectedType=+this.value;pool()"><option value="-1">All types</option>${types.map((s,j)=>'<option value="'+j+'">'+s+'</option>').join('')}</select></label></div><p id=available></p><button id=practice class=primary onclick="practice()">Start practice</button></section>
+chapter=i;exam=false;selectedType=selectedLevel=-1
+show(`<section><div class=row><strong>100 questions · 3 levels</strong><button onclick="notes(${i})">Revision notes</button></div><h3>Choose how to answer</h3><div class=switch><label><input type=radio checked name=style onchange="exam=false"> <b>Practice</b><br>Check each answer and see the steps immediately.</label><label><input type=radio name=style onchange="exam=true"> <b>Test</b><br>Change answers until submission, then review solutions.</label></div><p>Both modes allow one minute per question. After the countdown, keep working with elapsed time.</p><h3>Chapter sets</h3><p>Only numbered sets in Test mode count towards your best scores.</p><div class=sets>${Array.from({length:10},(_,j)=>`<button onclick="testSet(${j})">Set ${j+1}<br><small>${i+'-'+j in scores?'Best '+scores[i+'-'+j]+'/10':'10 MCQs'}</small></button>`).join('')}</div></section>
+<section><h3>Custom session</h3><p>Choose a level, a question type, or both. Uses the mode selected above.</p>
+<div class=row><label>Difficulty<select onchange="selectedLevel=+this.value;pool()"><option value="-1">All levels</option>${levels.map((s,j)=>'<option value="'+j+'">'+s+'</option>').join('')}</select></label><label>Question type<select onchange="selectedType=+this.value;pool()"><option value="-1">All types</option>${types.map((s,j)=>'<option value="'+j+'">'+s+'</option>').join('')}</select></label></div><p id=available></p><button id=practice class=primary onclick="practice()">Start session</button></section>
 <small>Each chapter has 5 theory, 5 concept, 18 derivation and 72 numerical questions. Numerical sets use different values, unknowns and comparisons across six models. Choose the closest numerical answer. Units appear alongside each quantity.</small>`);pool()}
 function pool(){
 let items=bank[chapter].qs.filter(q=>(selectedLevel<0||q[5]===selectedLevel)&&(selectedType<0||q[4]===selectedType))
@@ -291,12 +319,61 @@ function notes(i){chapter=i;show('<button class=primary onclick="hub('+i+')">Cho
 let q=bank[i].qs.slice(10+m*15,14+m*15)
 return `<section><h3>${ctx}</h3><p>${why}</p><p>X = ${x}<br>Y = ${y}<br>Z = ${z}</p><strong>${q[0][1]} · K = ${fmtN(t==='r'||t==='v'?Math.sqrt(+k):+k)}</strong><p>X = ${q[1][1]}<br>Y = ${q[2][1]}</p><details><summary>Worked example</summary><p>${q[3][0]}</p>${q[3][2]}</details></section>`}).join('')+'<button class=primary onclick="hub('+i+')">Choose a test →</button>')}
 function shuffle(arr){if(!arr.length)return [];let out=[...arr];for(let i=out.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
-function begin(i,qs){chapter=i;list=shuffle(qs).map(([q,a,e,o,t,l,id])=>[q,a,e,shuffle(o),t,l,id]);answers=[];pos=0;active=true;start=Date.now();draw();timer=setInterval(tick,250)}
+function begin(i,qs,isTest=exam){exam=isTest;pending=[];chapter=i;list=shuffle(qs).map(([q,a,e,o,t,l,id,steps])=>[q,a,e,shuffle(o),t,l,id,steps]);answers=[];pos=0;active=true;start=Date.now();draw();timer=setInterval(tick,250)}
 function fmt(t){return [Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')}
-function tick(){if(!active)return;let left=list.length*60-Math.floor((Date.now()-start)/1000);if(left<=0)return finish(true);document.querySelector('#clock').textContent=fmt(left)+' left'}
-function pick(j){if(Date.now()-start>=60000*list.length)return finish(true);answers[pos]=list[pos][3][j];draw()}
-function draw(){let [q,a,e,o,t]=list[pos];show(`<section><div class=row><strong>${types[t]+' · '+levels[list[pos][5]]} · ${pos+1} of ${list.length}</strong><b id=clock></b></div><progress value="${answers.filter(Boolean).length}" max="${list.length}"></progress><h2>${q}</h2>${o.map((x,j)=>`<button class="choice ${answers[pos]===x?'selected':''}" onclick="pick(${j})">${'ABCD'[j]} &nbsp; ${x}</button>`).join('')}<div class=row><button ${pos?'':'disabled'} onclick="pos--;draw()">Back</button><button class=primary onclick="${pos===list.length-1?'finish(false)':'pos++;draw()'}">${pos===list.length-1?'Submit':'Next →'}</button></div></section>`);tick()}
-function finish(timeout){if(!active)return;let n=list.length,empty=n-answers.filter(Boolean).length;if(!timeout&&empty&&!confirm(empty+' unanswered. Submit anyway?'))return;active=false;clearInterval(timer);miss=list.filter((x,j)=>answers[j]!==x[1]);let score=n-miss.length;if(mode&&n===10){scores[mode]=Math.max(scores[mode]||0,score);try{localStorage.xiPhysics100=JSON.stringify(scores)}catch{}}
-show(`<section><strong>${timeout?'Time is up':'Quiz complete'}</strong><h1>${score} / ${n}</h1><p>Elapsed ${fmt(Math.min(n*60,Math.floor((Date.now()-start)/1000)))} · ${empty} unanswered</p><div class=row>${miss.length?'<button class=primary onclick="mode=String();begin(chapter,miss)">Retry missed ('+miss.length+')</button>':''}<button onclick="hub(chapter)">Chapter tests</button></div></section><h2>Answer review</h2>`+list.map(([q,a,e],j)=>`<section><h3>${j+1}. ${q}</h3>${answers[j]===a?'':'<p class=bad>Your answer · '+(answers[j]||'Skipped')+'</p>'}<b class=good>Correct · ${a}</b><p>${e}</p></section>`).join('')+'<button onclick="home()">All chapters</button>')}
+let pending=[],exam=false
+function tick(){
+ if(!active)return
+ let elapsed=Math.floor((Date.now()-start)/1000),left=list.length*60-elapsed
+ document.querySelector('#clock').textContent=left>0?fmt(left)+' left':fmt(elapsed)+' elapsed'
+}
+function pick(j){
+ if(!active||(!exam&&answers[pos]!=null))return
+ ;(exam?answers:pending)[pos]=list[pos][3][j]
+ draw()
+}
+function checkAnswer(){
+ if(!active||exam||answers[pos]!=null||pending[pos]==null)return
+ answers[pos]=pending[pos];draw()
+ document.querySelector('#explanation')?.scrollIntoView?.({block:'nearest'})
+}
+function jump(i){if(active&&i>=0&&i<list.length){pos=i;draw()}}
+function state(i){return answers[i]==null?'open':answers[i]===list[i][1]?'right':'wrong'}
+function choices(i,graded){
+ let [,a,,o]=list[i],selected=exam||graded?answers[i]:pending[i]
+ return o.map((v,j)=>{
+ let selectedNow=v===selected,style=graded?v===a?'right':selectedNow?'wrong':'':selectedNow?'selected':''
+ let label=graded?(v===a?' ✓ Correct':'')+(selectedNow?' · Your choice':''):selectedNow?' ✓':''
+ let tag=graded?'div':'button'
+ return `<${tag} class="choice ${style}" ${graded?'':'aria-pressed="'+selectedNow+'" onclick="pick('+j+')"'}><b>${'ABCD'[j]}</b> &nbsp; ${v}<strong>${label}</strong></${tag}>`
+ }).join('')
+}
+function feedback(i){
+ let [,a,e,o,t,,,steps]=list[i],v=answers[i],letter=x=>'ABCD'[o.indexOf(x)]
+ let verdict=v==null?'Skipped':v===a?'✓ Correct':'You chose '+letter(v)+' · '+v
+ let lines=steps||[e,'The answer is '+a+'.']
+ return `<div class="explain ${state(i)}" role=status><b>${verdict}</b><p>Correct answer <b>${letter(a)} · ${a}</b></p><h3>${t===2?'Worked solution':t===3?'Derivation':'Why this is correct'}</h3><ol>${lines.map(s=>'<li>'+s+'</li>').join('')}</ol></div>`
+}
+function draw(){
+ let [q,,e,o,t,l]=list[pos],checked=!exam&&answers[pos]!=null,last=pos===list.length-1
+ let end=exam?'Submit test':'Finish practice',count=answers.filter(Boolean).length
+ let next=last?'finish()':'jump(pos+1)'
+ show(`<section><div class=row><strong>${exam?'TEST':'PRACTICE'} · Question ${pos+1} of ${list.length}</strong><b id=clock role=timer></b></div><progress value="${count}" max="${list.length}"></progress><small>${types[t]} · ${levels[l]}</small><h2>${q}</h2>${choices(pos,checked)}
+ ${checked?'<div id=explanation>'+feedback(pos)+'</div>':''}
+ <div class=row><button ${pos?'':'disabled'} onclick="jump(pos-1)">Previous</button>
+ ${!exam&&!checked?`<button onclick="${next}">${last?'Finish':'Skip'}</button><button class=primary ${pending[pos]==null?'disabled':''} onclick="checkAnswer()">Check answer</button>`:`${exam&&answers[pos]!=null?'<button onclick="delete answers[pos];draw()">Clear</button>':''}<button class=primary onclick="${next}">${last?end:'Next question →'}</button>`}</div></section>
+ <section><div class=row><b>Session</b><small>${count} / ${list.length} ${exam?'answered':'checked'}</small></div><div class=dots>${list.map((_,j)=>`<button class="${exam&&answers[j]!=null?'selected':state(j)}" aria-label="Question ${j+1}, ${exam&&answers[j]!=null?'answered':state(j)}" ${j===pos?'aria-current=step':''} onclick="jump(${j})">${j+1}${exam||!answers[j]?'':state(j)==='right'?' ✓':' ×'}</button>`).join('')}</div>
+ <p>${exam?'Change any answer before submitting.':'Check each answer to see the explanation. Checked answers are locked.'}</p><button onclick="finish()">${end}</button></section>`);tick()
+}
+function filterReview(value){document.querySelectorAll('[data-result]').forEach(el=>el.hidden=value!=='all'&&el.dataset.result!==value)}
+function finish(){
+ if(!active)return
+ let n=list.length,empty=n-answers.filter(Boolean).length
+ if(!confirm((exam?'Submit test?':'Finish practice?')+' '+(empty?empty+' '+(exam?'unanswered':'unchecked')+' will count as skipped.':'View your score and solutions.')))return
+ active=false;clearInterval(timer);miss=list.filter((x,j)=>answers[j]!==x[1]);let score=n-miss.length
+ if(mode&&exam&&n===10){scores[mode]=Math.max(scores[mode]||0,score);try{localStorage.xiPhysics100=JSON.stringify(scores)}catch{}}
+ show(`<section><strong>${exam?'Test':'Practice'} complete · ${Math.round(score*100/n)}%</strong><h1>${score} / ${n}</h1><p>${score} correct · ${miss.length-empty} incorrect · ${empty} skipped</p><p>Elapsed ${fmt(Math.floor((Date.now()-start)/1000))}</p><div class=row>${miss.length?'<button class=primary onclick="mode=String();begin(chapter,miss,false)">Retry missed ('+miss.length+')</button>':''}<button onclick="hub(chapter)">Chapter tests</button></div></section>
+ <div class=row><h2>Answer review</h2><select aria-label="Filter results" onchange="filterReview(this.value)"><option value=all>All questions</option><option value=wrong>Incorrect</option><option value=open>Skipped</option><option value=right>Correct</option></select></div><br>`+list.map(([q],j)=>`<section data-result="${state(j)}"><h3>${j+1}. ${q}</h3>${choices(j,true)}${feedback(j)}</section>`).join('')+'<button onclick="home()">All chapters</button>')
+}
 home()
 </script></html>
