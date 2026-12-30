@@ -1,0 +1,302 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>XI Physics | Ahsan Haris</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#162644;font:16px/1.55 system-ui}header,main{width:min(1100px,92%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:20px 0}button,input{font:inherit;border:1px solid #d6deed;padding:11px 17px;border-radius:10px;background:white;color:inherit}button{cursor:pointer;font-weight:600}button:hover,.selected{border-color:#3755cc;background:#e9eeff}.brand{padding:0;border:none;background:none;font-size:19px;letter-spacing:-.6px}.brand b{background:#304cca;padding:7px 11px;color:white;border-radius:11px;margin-right:9px}small,label{font-size:14px;color:#51627e}section,article{background:white;border:1px solid #dfe5ef;border-radius:18px;padding:24px;margin-bottom:16px}.hero{background:#112654;color:white;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden}.hero svg{position:absolute;right:1%;top:0;height:100%;width:34%}.hero small{color:#9fede0;letter-spacing:2px;font-weight:700}h1,h2,h3,p{margin:8px 0 16px}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.045em;line-height:1.15}.hero p{color:#d7e3ff;max-width:63%}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:16px;margin:16px 0 55px}article{display:flex;flex-direction:column;margin:0;padding:21px}h3{font-size:20px;line-height:1.3;flex:1}strong{color:#334fc1;font-size:14px}.primary{background:#304dcc;color:white;border-color:transparent}.primary:hover{background:#2039a8}.grid button{flex:1;padding:10px}.panel{max-width:780px;margin:0 auto 60px}.choice{display:block;text-align:left;width:100%;margin:12px 0;padding:17px}.good{color:#007256}.bad{color:#ae3030}progress{width:100%;accent-color:#3852cb;margin:20px 0}button:disabled{opacity:.45}input{width:min(100%,290px)}@media(max-width:670px){.hero svg{opacity:.13}.hero p{max-width:100%}.hero>*{position:relative}.hero svg{width:80%}section{padding:18px}header small{font-size:12px}}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:10px}select{display:block;font:inherit;font-size:16px;border:1px solid #bac8de;padding:12px;border-radius:10px;background:white;color:inherit}summary{cursor:pointer;color:#304dcc}section{overflow-wrap:anywhere}</style>
+<header><button class=brand onclick="home()"><b>∿</b>Ahsan Haris</button><small>CBSE &nbsp; / &nbsp; Class XI Physics</small></header><main id=app></main>
+<script>const bank=`Units and Measurements
+Which is an SI base unit?|Kilogram|Mass is a base quantity.|Which unit equals kg m s⁻²?|Newton|Force is mass times acceleration.|Joule|Pascal
+Which count is exact by definition?|12 eggs in a dozen|Defined counts have no measurement uncertainty.|Which measurement has three significant figures?|0.0400 m|Leading zeros locate the decimal. Both trailing zeros show precision.|0.04 m|4.0 m
+Which quantity has dimensions of length?|Wavelength|A wave repeats after one wavelength.|Which quantity has the same dimensions as impulse?|Momentum|Impulse equals change in momentum.|Power|Energy
+What describes agreement among repeated readings?|Precision|Small scatter means high precision.|What error does a constant zero offset introduce?|Systematic error|All readings shift in the same direction.|Random error|Rounding error
+Which quantity is dimensionless?|Strain|Extension divided by length cancels units.|Which quantity has units of energy but describes turning effect?|Torque|Torque uses the perpendicular lever arm times force.|Pressure|Frequency
+
+Motion in a Straight Line
+What is the slope of a position–time graph?|Velocity|Slope measures position change per second.|What does signed area under a velocity–time graph give?|Displacement|Negative areas subtract from positive ones.|Speed|Acceleration
+What is the magnitude of instantaneous velocity?|Speed|Magnitude removes the direction sign.|What can be nonzero at the highest point of a vertical throw in vacuum, even with zero speed?|Acceleration|Gravity still acts downwards.|Momentum|Kinetic energy
+What is the displacement after a full round trip?|Zero|Final and initial positions coincide.|A walker moves 8 m east then 3 m west. What distance is covered?|11 m|Path lengths add regardless of direction.|5 m|8 m
+Which graph represents constant positive velocity on position versus time axes?|Rising straight line|A fixed positive slope means steady forward motion.|Which velocity–time graph gives zero acceleration everywhere?|Horizontal line|Velocity stays unchanged.|Falling straight line|Upward parabola
+What sign does velocity have for motion toward smaller x?|Negative|Position decreases as time increases.|A cart travels toward smaller x and slows down. What is the sign of acceleration?|Positive|Acceleration opposes velocity when speed decreases.|Zero|Cannot tell
+
+Motion in a Plane
+Which is a scalar?|Distance|Path length needs no direction.|Which vector is tangent to a circular path?|Velocity|The tangent gives the instantaneous direction of travel.|Centripetal acceleration|Radius vector
+What is the angle between perpendicular vectors?|90°|Their dot product vanishes.|At what angle is the sum of two fixed nonzero vectors largest in magnitude?|0°|Aligned vectors add their full magnitudes.|60°|180°
+Which component of projectile velocity stays constant without drag in uniform downward gravity?|Horizontal|Gravity has no horizontal component.|Which component of initial velocity sets time of flight back to launch height?|Vertical|The vertical motion gives T = 2uᵧ/g.|Both equally|Neither
+Where does centripetal acceleration point?|Towards the centre|It changes velocity direction continuously.|Where does a stone initially travel when its circular sling breaks?|Along the tangent|It retains the velocity it had at release.|Radially outward|Opposite the tangent
+What is the magnitude of a unit vector?|1|A unit vector encodes direction.|Perpendicular displacements of 3 m and 4 m give what resultant magnitude in metres?|5|Use √(3² + 4²).|7|12
+
+Laws of Motion
+What measures inertia in translation?|Mass|More mass requires more force for the same acceleration.|Which quantity has a change equal to the net impulse?|Momentum|Integrating net force over time gives Δp.|Weight|Speed
+Which law explains why a passenger moves forward when a bus brakes?|First law|The body tends to retain its velocity.|Which law pairs the forces a swimmer and water exert on each other?|Third law|The equal opposite forces act on different bodies.|Second law|Law of gravitation
+What friction prevents relative sliding?|Static friction|It adjusts up to a limiting value.|A block slides across a rough floor. Which friction acts?|Kinetic friction|The surfaces slip past each other.|Rolling resistance|Fluid drag
+What is the net force for constant velocity?|Zero|There is no acceleration.|A 2 kg cart accelerates at 3 m/s². What is the net force?|6 N|Multiply mass by acceleration.|3 N|1.5 N
+Which force acts perpendicular to a smooth support?|Normal reaction|Contact pushes along the surface normal.|Which force provides centripetal acceleration for a satellite in a circular orbit?|Gravity|Earth pulls the satellite inward.|Tension|Air resistance
+
+Work, Energy and Power
+What is work per unit time called?|Power|The instantaneous rate is dW/dt.|What equals the net work on a particle?|Change in kinetic energy|This is the work–energy theorem.|Impulse|Momentum
+What sign is work by a force opposite displacement?|Negative|The cosine of 180° is −1.|How much work does ideal centripetal force do in uniform circular motion?|Zero|The force is perpendicular to motion.|Positive|Depends on radius
+Which energy depends on position in a conservative field?|Potential energy|A configuration determines stored energy.|Which energy is unchanged overall in an elastic collision of isolated particles even if exchanged between them?|Kinetic energy|The total before and after is equal by the elastic condition.|Heat released|Sound emitted
+At fixed mass, doubling speed makes kinetic energy what multiple?|4|K = mv²/2.|At fixed speed, doubling mass makes kinetic energy what multiple?|2|K depends linearly on mass.|1|8
+Which force is conservative?|Ideal spring force|Its work depends only on endpoints.|Which force turns mechanical energy into thermal energy as a block slides on a rough floor?|Kinetic friction|Sliding dissipates mechanical energy.|Gravity|Magnetic force on a charge
+
+Systems of Particles and Rotational Motion
+What is the mass-weighted mean position called?|Centre of mass|Each position is weighted by its share of mass.|Where does the resultant weight act by definition?|Centre of gravity|It represents the combined gravitational turning effect.|Axis of rotation|Point of contact
+What is the rotational analogue of mass about a fixed axis?|Moment of inertia|I = Σmr² measures resistance to angular acceleration.|What changes at a rate equal to external torque about a fixed inertial origin?|Angular momentum|The rotational equation is τ = dL/dt.|Angular speed|Linear momentum
+What angle between r and F gives maximum torque magnitude for fixed magnitudes?|90°|The sine factor is largest here.|What angle describes a force directed straight away from the pivot along r?|0°|Its line of action passes through the pivot.|45°|180°
+What happens to angular momentum with zero external torque?|Stays constant|No external torque means no change in L.|A spinning skater pulls in her arms without external torque. What happens to angular speed?|Increases|I falls so ω rises to keep Iω fixed.|Decreases|Becomes zero
+For a centre speed v, what is the speed of the contact point of a wheel rolling without slipping on stationary ground?|0|Rotation cancels translation there.|If the centre moves at v, what is the top point’s ground speed?|2v|Rotation and translation add at the top.|v|v/2
+
+Gravitation
+Which law gives equal areas in equal times?|Kepler’s second law|Angular momentum conservation fixes areal speed.|Which law relates orbital period squared to semi-major axis cubed?|Kepler’s third law|T² is proportional to a³ for a common central mass.|Kepler’s first law|Newton’s first law
+If separation doubles, what fraction of gravitational force remains?|1/4|Force follows an inverse square law.|If one mass halves at fixed separation, what fraction remains?|1/2|Force is proportional to each mass.|1/8|1
+Which is zero at the centre of a uniform spherical Earth?|Gravitational field strength|Pulls cancel by symmetry.|Which is negative there with zero reference at infinity?|Gravitational potential|Positive work is required per unit mass to escape.|Mass density|Distance from centre
+Which speed gives a circular orbit at radius r around mass M?|√(GM/r)|Equate gravity to mv²/r.|Which minimum launch speed permits escape from that radius in vacuum?|√(2GM/r)|Threshold total energy is zero.|GM/r|GM/r²
+What does a force scale read in an ideal freely falling lift?|Zero|There is no support force.|What does it read for a stationary mass m at Earth’s surface?|mg|Support balances weight.|2mg|mg/2
+
+Mechanical Properties of Solids
+What is restoring force per unit area called?|Stress|Stress is measured in pascals.|What is extension divided by original length?|Strain|This ratio has no units.|Elastic limit|Stiffness
+Which modulus describes longitudinal stretching?|Young’s modulus|It relates axial stress to axial strain.|Which modulus describes resistance to uniform compression from all sides?|Bulk modulus|It relates pressure change to fractional volume decrease.|Shear modulus|Poisson’s ratio
+Which property describes full recovery after unloading?|Elasticity|The original shape returns.|Which property allows a permanent change of shape after unloading?|Plasticity|Residual deformation remains.|Brittleness|Viscosity
+Under fixed tensile force, doubling wire length does what to extension in the linear regime?|Doubles it|Extension = FL/(AY).|Doubling cross-sectional area instead does what to extension?|Halves it|A larger area reduces stress.|Quadruples it|Leaves it unchanged
+What does the slope of stress versus strain give in linear tension?|Young’s modulus|The slope is stress divided by strain.|What does the area under that graph up to an elastic strain give?|Stored energy per unit volume|Integrating stress over strain gives work per volume.|Total extension|Breaking force
+
+Mechanical Properties of Fluids
+Which principle explains a hydraulic lift?|Pascal’s principle|An applied pressure change is transmitted throughout a confined fluid.|Which principle explains the upward force on an immersed body?|Archimedes’ principle|Buoyancy equals the weight of displaced fluid.|Hooke’s law|Boyle’s law
+How does gauge pressure change when depth doubles in still water of constant density?|Doubles|Gauge pressure equals ρgh.|What happens to mean speed when a pipe’s area doubles in steady incompressible flow?|Halves|Volume flow rate Av stays fixed.|Stays constant|Quadruples
+Which property resists relative motion between fluid layers?|Viscosity|Shear opposes the velocity gradient.|Which property makes small free water drops nearly spherical?|Surface tension|A sphere minimises area for fixed volume.|Density|Compressibility
+Which sum is conserved along a streamline in steady ideal incompressible flow under gravity, per Bernoulli?|Total mechanical energy per unit volume|p + ρv²/2 + ρgh stays fixed.|Which term decreases when speed rises in a horizontal streamline?|Static pressure|The kinetic term rises at fixed height.|Speed|Kinetic energy density
+What is excess pressure inside a spherical liquid drop of surface tension S and radius r?|2S/r|A drop has one interface.|What is it for a thin soap bubble of the same radius and surface tension?|4S/r|The film has two interfaces.|S/r|Zero
+
+Thermal Properties of Matter
+Which heat transfer mechanism operates through vacuum?|Radiation|Electromagnetic waves need no material medium.|Which mechanism carries heat by bulk fluid motion?|Convection|Moving fluid transports internal energy.|Conduction|Thermal expansion
+Which property gives heat needed per kilogram per kelvin without phase change?|Specific heat capacity|Q = mcΔT.|Which property gives heat per kilogram for melting at fixed temperature?|Specific latent heat of fusion|Q = mL during melting.|Thermal conductivity|Heat capacity of the whole body
+At what temperature is pure water densest near atmospheric pressure?|About 4°C|It contracts on warming from 0°C to 4°C.|At what temperature do pure ice and liquid water coexist at one atmosphere?|About 0°C|This is the normal melting point.|About 100°C|About −4°C
+For linear expansion coefficient α, what is the approximate area coefficient of an isotropic solid?|2α|Two lengths expand to first order.|What is its approximate volume coefficient?|3α|All three dimensions expand.|α|α²
+What happens to the temperature of pure ice and water during melting at fixed pressure?|Remains constant|Added heat changes phase.|What happens to the diameter of a hole in a freely expanding metal sheet during uniform heating with positive expansion coefficient?|Increases|The boundary expands with the sheet.|Decreases|Falls to zero
+
+Thermodynamics
+Which law establishes transitivity of thermal equilibrium?|Zeroth law|Two systems in equilibrium with a third share a temperature.|Which law accounts for energy conservation in a heat engine?|First law|Heat input equals internal energy increase plus work done by the gas.|Second law|Third law
+Which process has no heat exchange?|Adiabatic|Q is zero even if temperature changes.|Which process keeps a gas at fixed volume?|Isochoric|A rigid container prevents expansion work.|Isothermal|Isobaric
+For a complete cycle, how much does internal energy change?|0 J|Internal energy depends only on state.|A gas absorbs 90 J and does 30 J of work. What is ΔU?|60 J|Subtract work done from heat absorbed.|120 J|−60 J
+Which is a state function?|Internal energy|The current state fixes its value.|What does the area under a quasi-static expansion curve on a p–V plot measure?|Work done by the gas|Integrate pressure over the volume increase.|Heat absorbed|Cycle duration
+What happens to an ideal gas temperature during reversible adiabatic expansion?|Decreases|Work comes from internal energy.|What happens to ideal gas temperature in a free expansion into vacuum inside an insulated box?|Remains constant|Neither heat nor work changes internal energy.|Increases|Falls to zero
+
+Kinetic Theory
+What microscopic process produces gas pressure on a wall?|Momentum transfer in collisions|Molecules rebound and exert impulses.|What does absolute temperature measure for a classical ideal gas up to a constant factor?|Mean translational kinetic energy|The average is 3kT/2 per molecule.|Molecular diameter|Number of molecules
+What is the mean energy per quadratic degree of freedom at equilibrium in classical theory?|kT/2|This is equipartition.|What is the mean translational kinetic energy per molecule in three dimensions?|3kT/2|There are three translational directions.|kT|3kT
+What happens to rms speed when absolute temperature quadruples at fixed molecular mass?|Doubles|Speed scales as √T.|What happens to rms speed if molecular mass quadruples at fixed T?|Halves|Speed scales as 1/√m.|Quadruples|Stays fixed
+Which law relates pressure inversely to volume for fixed gas quantity at constant temperature?|Boyle’s law|The product pV stays fixed.|Which law predicts volume proportional to kelvin temperature at fixed pressure for a fixed gas sample?|Charles’s law|V/T stays fixed.|Pascal’s law|Hooke’s law
+What is the average distance between successive molecular collisions called?|Mean free path|It is a statistical distance.|Which quantity increases if more ideal gas molecules enter a rigid tank at fixed temperature?|Pressure|More impacts occur per unit area per second.|Mean molecular speed|Molecular mass
+
+Oscillations
+What is the time for one full cycle called?|Period|It is measured in seconds.|Which quantity doubles when the period halves?|Frequency|f = 1/T.|Amplitude|Mass
+Where is speed greatest in nontrivial SHM?|At equilibrium|Potential energy is minimum there.|Where is acceleration magnitude greatest?|At either extreme|Its magnitude is ω² times distance from equilibrium.|At half amplitude only|Everywhere equally
+What is the phase difference between SHM displacement and acceleration?|π radians|Acceleration is proportional to negative displacement.|What is the smallest absolute phase separation between velocity and displacement?|π/2 radians|Differentiating a sinusoid shifts it by a quarter cycle.|Zero|π/4 radians
+What happens to a spring oscillator’s period if mass quadruples?|Doubles|T = 2π√(m/k).|What happens if stiffness quadruples instead?|Halves|Period varies inversely with √k.|Quadruples|Remains fixed
+What happens to a small-angle pendulum’s period when bob mass doubles?|Stays the same|Mass cancels from the equation of motion.|What happens to its period if moved to weaker gravity?|Increases|T = 2π√(L/g).|Decreases|Becomes zero
+
+Waves
+Which wave has particle displacement perpendicular to propagation?|Transverse wave|A stretched string can carry this motion.|Which type describes sound in air?|Longitudinal wave|Compressions travel along the vibration direction.|Electromagnetic wave|Matter wave
+Which quantity counts oscillations per second?|Frequency|Its unit is hertz.|Which quantity changes inversely with frequency at constant wave speed and has length units?|Wavelength|Use λ = v/f.|Amplitude|Period
+What is a point of permanent zero displacement in a standing wave called?|Node|Opposite contributions cancel there.|What forms at an ideal free reflecting end of a vibrating string?|Displacement antinode|The incident and reflected displacements reinforce there.|Travelling crest|Compression pulse
+What is the spacing between successive nodes for wavelength λ?|λ/2|Cancellation repeats every half wavelength.|How far is a node from its nearest antinode?|λ/4|An antinode lies midway between nodes.|λ|2λ
+What is the beat frequency for tones of 256 and 260 Hz?|4 Hz|Take the absolute frequency difference.|What is the fundamental frequency of a 2 m string fixed at both ends with wave speed 80 m/s?|20 Hz|The fundamental wavelength is 4 m.|40 Hz|258 Hz`.split('\n\n').map(s=>{let [name,...rows]=s.split('\n');return {name,qs:rows.flatMap(r=>{let [q,a,e,p,b,f,c,d]=r.split('|');return [[q,a,e,[a,b,c,d],0],[p,b,f,[a,b,c,d],1]]})}})
+</script><script>const models=`A rectangular sheet|length m|width m|area m²|p|1|2|3|Each row of unit squares spans the length. Multiply by the number of rows.
+A uniform sample|mass g|volume cm³|density g/cm³|d|1|30|5|Mass equals density times volume. Divide by volume to isolate density.
+A digital balance|absolute uncertainty g|reading g|percentage uncertainty %|d|100|0.1|20|Divide uncertainty by the reading to obtain a fraction, then multiply by 100.
+A screw gauge without zero error|pitch mm|divisions per turn count|least count mm|d|1|0.5|50|One rotation advances the screw by its pitch. One division advances it by an equal fraction.
+Repeated timing of a pendulum|total duration s|oscillations count|mean period s|d|1|20|10|Add the durations of all swings and divide by their count.
+A circular specimen, π = 3.14|radius cm|thickness cm|volume cm³|s|3.14|2|3|A stack of circular layers has volume equal to base area times thickness.
+
+A cyclist riding steadily|speed m/s|time s|distance m|p|1|4|5|The area beneath a horizontal speed–time line is a rectangle.
+A car speeding up uniformly|speed gain m/s|duration s|acceleration m/s²|d|1|12|3|The slope of the velocity–time line gives acceleration.
+A lift starting from rest with constant acceleration|time s|acceleration m/s²|distance m|s|0.5|2|1|The triangular area under v = at is half the base times height.
+A train braking uniformly to rest|initial speed m/s|stopping time s|stopping distance m|p|0.5|10|4|With final speed zero, average speed is half the initial speed.
+A car braking at constant rate|initial speed m/s|deceleration magnitude m/s²|stopping distance m|q|0.5|10|2|Set final velocity to zero in v² = u² − 2as and solve for s.
+A stone dropped from rest in vacuum|fall height m|gravitational acceleration m/s²|impact speed m/s|r|2|5|10|Eliminate time from v = gt and h = gt²/2. For comparisons allow gravity to change.
+
+A puck moving in a circle|speed m/s|radius m|centripetal acceleration m/s²|q|1|4|2|The velocity triangle is similar to the radius triangle. In the limit a/v = v/r.
+A rotating platform|angular speed rad/s|radius m|tangential speed m/s|p|1|2|3|Differentiate arc length rθ at constant radius.
+A projectile landing at launch height without drag|upward launch speed m/s|gravity magnitude m/s²|flight time s|d|2|15|10|At landing, vertical displacement ut − gt²/2 vanishes. Take the nonzero time.
+A ball thrown obliquely without drag|initial vertical speed m/s|gravity magnitude m/s²|maximum rise m|q|0.5|10|10|Set vertical velocity to zero at the apex in vᵧ² = uᵧ² − 2gh.
+A horizontal launch without drag|horizontal speed m/s|flight time s|horizontal range m|p|1|8|2|Gravity has no horizontal component so horizontal speed is constant.
+Two vectors separated by 60°|first magnitude N|second magnitude N|dot product N²|p|0.5|3|4|Project the second vector onto the first using cos 60° = 1/2.
+
+A trolley of constant mass|mass kg|acceleration m/s²|net force N|p|1|3|2|Differentiate momentum mv while holding mass fixed.
+A ball receives a steady push|net force N|contact time s|impulse N·s|p|1|20|0.1|The force–time area is the momentum change.
+A sliding crate|kinetic friction coefficient ratio|normal force N|friction magnitude N|p|1|0.2|50|The coefficient is the ratio of sliding friction to normal force.
+A vehicle turning at constant speed|speed m/s|turn radius m|inward force per unit mass N/kg|q|1|10|20|Use F = ma with inward acceleration v²/r, then divide by mass.
+A block at the threshold of slipping|limiting friction N|normal reaction N|static friction coefficient ratio|d|1|10|50|At impending slip the friction reaches its maximum μₛN.
+A catcher stopping a ball|initial momentum kg·m/s|stopping duration s|mean net force magnitude N|d|1|4|0.2|Impulse equals final minus initial momentum. Take its magnitude and divide by time.
+
+A moving cart|speed m/s|mass kg|kinetic energy J|s|0.5|4|2|Use v² = 2as from rest in work mas.
+An ideal spring|extension m|spring constant N/m|stored energy J|s|0.5|0.1|100|The force rises linearly from zero to kx. The triangular area gives kx²/2.
+A motor|useful work J|duration s|mean power W|d|1|120|4|Average the energy transferred over the operating time.
+A rope pulling at 60° to motion|tension N|displacement m|work J|p|0.5|20|3|Only the component along displacement does work. Use cos 60° = 1/2.
+A load raised near Earth|weight N|height gain m|potential energy gain J|p|1|30|2|Work against constant gravity is weight times vertical rise.
+A machine|useful output J|input energy J|efficiency %|d|100|10|100|Energy conservation separates input into useful output and losses. Express the useful fraction as a percentage.
+
+A force perpendicular to a lever|lever arm m|force N|torque magnitude N·m|p|1|0.4|20|Torque uses the perpendicular distance from the pivot.
+A thin hoop about its central normal|radius m|mass kg|moment of inertia kg·m²|s|1|0.3|4|Every mass element is at radius R, so sum R² times each element.
+A solid disc about its symmetry axis|radius m|mass kg|moment of inertia kg·m²|s|0.5|0.2|5|Integrating concentric rings with dm proportional to r dr gives mean squared radius R²/2.
+A rigid body about a fixed principal axis|moment of inertia kg·m²|angular speed rad/s|angular momentum magnitude kg·m²/s|p|1|2|3|Sum mr²ω over particles sharing one angular velocity.
+A rotor starting to spin|net torque N·m|moment of inertia kg·m²|angular acceleration rad/s²|d|1|12|3|Differentiate L = Iω for fixed I, then isolate angular acceleration.
+A flywheel|angular speed rad/s|moment of inertia kg·m²|rotational kinetic energy J|s|0.5|4|3|Sum each particle’s kinetic energy using speed rω.
+
+Gravity outside a spherical planet|distance from centre km|gravitational parameter GM km³/s²|field strength km/s²|i|1|1000|40000|Divide the inverse-square force by test mass to cancel that mass.
+A circular orbit|orbital radius km|gravitational parameter GM km³/s²|orbital speed km/s|v|1|4000|100000|Equate GMm/r² to mv²/r and take the positive root.
+Escape from a spherical body without drag|launch radius km|gravitational parameter GM km³/s²|escape speed km/s|v|2|3000|60000|Set kinetic energy minus GMm/r to zero at the escape threshold.
+A satellite relative to infinity|gravitational parameter GM km³/s²|orbital radius km|potential magnitude km²/s²|d|1|80000|2000|Integrating the inverse-square field from infinity yields −GM/r. Take its magnitude.
+An astronaut standing still on a planet|mass kg|surface gravity m/s²|weight N|p|1|50|4|Gravitational field is force per unit mass.
+A satellite in a circular orbit|orbital radius km|orbital speed km/s|period s|d|6.28|3000|5|Divide the circumference by speed, using π = 3.14.
+
+A wire under tension|force N|area mm²|stress MPa|d|1|60|2|Distribute force over the cross section. One N/mm² equals one MPa.
+A stretched rod|extension mm|initial length mm|strain %|d|100|0.2|200|Divide extension by original length and convert the fraction to percent.
+A wire in the linear elastic regime|stress MPa|strain in thousandths ‰|Young’s modulus GPa|d|1|120|2|Divide stress by fractional strain. The factor 1000 converts MPa to GPa after using strain in thousandths.
+A uniformly compressed sample|pressure increase MPa|fractional volume decrease in thousandths ‰|bulk modulus GPa|d|1|40|2|Use the magnitude of pressure change divided by fractional volume change.
+A linearly stretched elastic wire|final tension N|extension mm|elastic energy mJ|p|0.5|20|2|Mean tension is half the final tension. One N·mm equals one mJ.
+A sheared block at small strain|shear modulus GPa|angular strain mrad|shear stress MPa|p|1|20|2|Multiply shear modulus by angle in radians. The milli factor converts GPa to MPa.
+
+A liquid column|specific weight kN/m³|depth m|gauge pressure kPa|p|1|8|3|Divide the column weight by its base area. The area cancels.
+A steady incompressible stream|volume flow rate L/s|pipe area cm²|mean speed m/s|d|10|3|5|Volume per second equals area times speed. Convert litres and square centimetres to SI.
+A hydraulic piston|fluid gauge pressure kPa|piston area m²|net pressure force kN|p|1|40|0.2|Pascal’s principle transmits pressure. Multiply pressure difference by area.
+A small spherical liquid drop|surface tension mN/m|radius mm|excess pressure Pa|d|2|30|2|Balance pressure on a hemisphere against surface tension around one rim.
+A thin soap bubble|surface tension mN/m|radius mm|excess pressure Pa|d|4|20|3|Two surfaces pull around the rim, doubling the drop result.
+An immersed body|displaced volume m³|fluid specific weight kN/m³|buoyant force kN|p|1|0.2|10|The pressure imbalance equals the weight of displaced liquid.
+
+A sample heated without phase change|heat capacity J/K|temperature rise K|heat absorbed J|p|1|20|5|Heat capacity measures energy absorbed per unit temperature rise.
+A melting solid at its melting point|mass kg|specific latent heat kJ/kg|heat absorbed kJ|p|1|2|60|Every kilogram requires the same latent heat during melting.
+A metal rod expanding freely|initial length m|thermal strain in thousandths ‰|extension mm|p|1|3|2|Multiply length by fractional strain. Converting metres to millimetres cancels the thousandths.
+A wall in steady conduction|temperature difference K|thermal resistance K/W|heat current W|d|1|30|2|Fourier’s law gives heat current kAΔT/L. Replace L/(kA) by thermal resistance.
+A calorimeter with negligible losses|heat supplied J|temperature rise K|heat capacity J/K|d|1|150|3|Rearrange Q = CΔT with constant heat capacity.
+Two bodies exchanging only heat|heat lost by hot body J|cold body heat capacity J/K|cold body temperature rise K|d|1|300|50|Energy conservation equates heat lost to heat gained. Divide by the receiving heat capacity.
+
+A gas expanding at constant pressure|pressure kPa|volume increase L|work by gas J|p|1|80|2|Area under a horizontal p–V line is pΔV. One kPa·L equals one joule.
+A cyclic heat engine|net work J|heat taken from source J|efficiency %|d|100|20|200|Over a cycle ΔU = 0, so useful work equals heat input minus heat rejected.
+A refrigerator|heat removed J|work input J|coefficient of performance ratio|d|1|300|60|The desired transfer is heat extracted from the cold space per unit work.
+An ideal gas at constant volume|constant-volume heat capacity J/K|temperature rise K|internal energy gain J|p|1|12|4|A rigid boundary does no expansion work, so all supplied heat raises internal energy.
+A rectangular clockwise p–V cycle|pressure span kPa|volume span L|net work J|p|1|30|3|Subtract compression work from expansion work. The enclosed rectangle remains.
+A reversible engine|reservoir temperature difference K|hot reservoir temperature K|maximum efficiency %|d|100|80|500|For a reversible cycle Qcold/Qhot = Tcold/Thot. Subtract that fraction from one.
+
+A dilute ideal gas|number density in 10²⁴ m⁻³|mean translational energy in 10⁻²¹ J|pressure kPa|p|0.6666666666666666|3|6|Isotropy gives p = nm⟨v²⟩/3. Substitute mean energy m⟨v²⟩/2.
+A gas in a vessel|rms speed m/s|density kg/m³|pressure Pa|s|0.3333333333333333|300|1|Average the normal component of squared speed over three equivalent directions.
+A molecule in thermal equilibrium|active quadratic degrees count|thermal energy scale kT in 10⁻²¹ J|mean thermal energy in 10⁻²¹ J|p|0.5|3|4|Equipartition assigns kT/2 to each quadratic degree of freedom.
+An ideal gas sample|pressure kPa|volume L|product nRT J|p|1|60|3|The ideal gas equation connects measurable pressure and volume to temperature and mole count.
+A gas molecule between collisions|path length nm|flight duration ns|flight speed m/s|d|1|90|2|Between collisions the molecule travels freely. One nm/ns equals one m/s.
+A molecule rebounding normally and elastically|molecular mass in 10⁻²⁶ kg|incident speed m/s|momentum change magnitude in 10⁻²⁶ kg·m/s|p|2|4|200|The normal velocity reverses, giving a change of twice the incident speed.
+
+An ideal mass–spring oscillator|stiffness N/m|mass kg|period s|v|39.4384|50|2|Compare ma = −kx with a = −ω²x. Then T = 2π/ω with π = 3.14.
+A small-angle pendulum|local gravity m/s²|length m|period s|v|39.4384|10|1|Use sin θ ≈ θ to obtain angular acceleration −gθ/L. Apply T = 2π/ω with π = 3.14.
+A particle in SHM|angular frequency rad/s|amplitude m|maximum speed m/s|p|1|4|0.2|Differentiate x = A sin ωt. The maximum cosine magnitude is one.
+A vibrating mass in SHM|angular frequency rad/s|displacement magnitude m|acceleration magnitude m/s²|s|1|5|0.1|Differentiate the sinusoidal displacement twice. Acceleration opposes displacement.
+An ideal horizontal spring oscillator|amplitude m|stiffness N/m|total mechanical energy J|s|0.5|0.2|60|At a turning point speed vanishes, leaving only spring potential energy.
+A periodic oscillator|cycles count|observation time s|frequency Hz|d|1|20|4|Count complete cycles and divide by elapsed time.
+
+A progressive wave|frequency Hz|wavelength m|wave speed m/s|p|1|50|2|One wavelength travels in a period. Replace 1/T by frequency.
+A stretched string|linear density kg/m|tension N|wave speed m/s|v|1|0.02|40|A curved string element requires inward force. Balancing tension components gives tension = linear density × speed².
+A string fixed at both ends|wave speed m/s|length m|fundamental frequency Hz|d|0.5|100|2|Adjacent nodes are half a wavelength apart, so λ = 2L.
+A pipe closed at one end with negligible end correction|sound speed m/s|pipe length m|fundamental frequency Hz|d|0.25|320|2|A displacement node and adjacent antinode span a quarter wavelength.
+An echo returning from a wall|sound speed m/s|round-trip duration s|wall distance m|p|0.5|330|2|The pulse covers the distance twice during its return trip.
+Two nearby tones|beats count|observation time s|beat frequency Hz|d|1|12|4|Each beat corresponds to a full cycle of relative phase.`.split('\n\n').map(g=>g.split('\n').map(l=>l.split('|')))
+</script><script>const levels=['Foundation','Intermediate','Advanced'],types=['Theory','Concept','Numerical','Derivation']
+const fmtN=x=>String(+x.toPrecision(5))
+const laws={
+p:[1,1,'XY','Z/(KY)','Z/(KX)'],
+d:[1,-1,'X/Y','ZY/K','KX/Z'],
+s:[2,1,'X²Y','√(Z/(KY))','Z/(KX²)'],
+q:[2,-1,'X²/Y','√(ZY/K)','KX²/Z'],
+i:[-2,1,'Y/X²','√(KY/Z)','ZX²/K'],
+r:[.5,.5,'√(XY)','Z²/(KY)','Z²/(KX)'],
+v:[-.5,.5,'√(Y/X)','KY/Z²','XZ²/K']}
+const unit=s=>s.includes(' in ')?s.split(' in ').pop():s.split(' ').pop()
+const val=(s,v)=>s+' = '+fmtN(v)
+bank.forEach(({qs},ch)=>{
+qs.forEach((q,j)=>{q[5]=q[4];q[6]=j})
+models[ch].forEach(([ctx,x,y,z,t,k,u,w,why],m)=>{
+k=+k;u=+u;w=+w
+const [a,b,expr,ix,iy]=laws[t],root=t==='v'||t==='r',C=root?Math.sqrt(k):k
+const kn=k===1/3?'1/3':k===2/3?'2/3':fmtN(C)
+const formula='Z = '+(C===1?'':'('+kn+') × ')+expr
+const legend='X = '+x+', Y = '+y+', Z = '+z+'.'
+const intro=ctx+'. '+legend+' Use positive values. K = '+kn+' is the constant multiplier outside any radical.'
+const note=why+' '+legend+' '+formula+'.'
+const calc=(X,Y)=>C*X**a*Y**b
+function add(q,ans,exp,options,type,l){qs.push([q,ans,exp,options,type,l,qs.length])}
+function num(q,v,exp,l){
+let opts=[1,...[[2,.5,1.5],[.25,.5,.75],[2,3,4],[.5,.75,2]][(qs.length+m)%4]].map(f=>fmtN(v*f))
+add(ctx+'. '+q,opts[0],exp,opts,2,l)}
+const steps={
+p:'Divide the product by K and by the known factor.',
+d:'Multiply both sides by Y to get ZY = KX, then divide by the coefficient of the unknown.',
+s:'Divide by K to get X²Y = Z/K. Isolate the required factor before taking any root.',
+q:'Clear the denominator to get ZY = KX². Divide by K for X² or by Z for Y.',
+i:'Multiply through by X² to obtain ZX² = KY. Isolate the unknown, taking a positive root only for X.',
+r:'Square both sides to get Z² = K²XY. Divide by K² and the known variable.',
+v:'Square both sides and clear the denominator to get XZ² = K²Y. Divide by the coefficient of the unknown.'}
+const inv={p:'Z = KXY',d:'Z = KX/Y',s:'Z = KX²Y',q:'Z = KX²/Y',i:'Z = KY/X²',r:'Z = K√(XY)',v:'Z = K√(Y/X)'}
+const distract=(correct,arr)=>[correct,...arr.filter(o=>o!==correct).slice(0,3)]
+add(intro+' Which relation follows from the physical law?',inv[t],note,distract(inv[t],Object.values(inv).sort((l,r)=>l.length-r.length).reverse().slice(m%3).concat(Object.values(inv)).filter((s,i,ar)=>ar.indexOf(s)===i)),3,0)
+add(intro+' Starting with '+inv[t]+', which expression isolates X?',ix,note+' '+steps[t]+' X = '+ix+'.',distract(ix,['Z/(KY)','ZY/K','√(Z/(KY))','KY/Z','Z²/(KY)']),3,1)
+add(intro+' From '+inv[t]+', derive Y in terms of X and Z.',iy,note+' '+steps[t]+' Y = '+iy+'.',distract(iy,['Z/(KX)','KX/Z','ZX²/K','Z/(KX²)','XZ²/K']),3,2)
+function pair(j){
+let X=u*[1,1.5,2,2.5,1.25,1.75,2.25,1.2,1.8][j],Y=w*[1,2,1.5,3,1.25,1.75,2.25,1.2,1.8][j]
+if(ch===0&&m===3)X=0.5+j*0.1; if(x.endsWith('count'))X=u+j
+if(y.endsWith('count'))Y=w+10*j
+if(ch===11&&m===2)X=[3,5,6,7,3,5,6,7,9][j]
+if(ch===10&&m===5)Y=500+20*j
+return [+X.toPrecision(8),+Y.toPrecision(8)]
+}
+for(let j=0;j<9;j++){
+let [X,Y]=pair(j),Z=calc(X,Y)
+let sub=expr.replace('XY','X × Y').replace('²Y','² × Y').replace('X','('+fmtN(X)+')').replace('Y','('+fmtN(Y)+')')
+if(j<4)num(val(x,X)+' and '+val(y,Y)+'. Find the '+z+' (nearest option).',Z,note+' Z ≈ '+kn+' × '+sub+' ≈ '+fmtN(Z)+' '+unit(z)+'.',0)
+else{
+let first=j<7, target=first?x:y,ans=first?X:Y,eq=first?ix:iy
+num(val(z,Z)+' and '+(first?val(y,Y):val(x,X))+'. Find the '+target+' (nearest option).',ans,note+' '+steps[t]+' With K = '+kn+', '+(first?'X':'Y')+' = '+eq+' ≈ '+fmtN(ans)+' '+unit(target)+'.',1)
+}}
+for(const [f,g] of [[2,3],[3,4],[4,2+(ch+m)%6]]){
+let ratio=calc(f,g)/C
+if(f===4){
+num('In a second trial, the '+x+' becomes '+f+' times its previous value. The '+z+' becomes '+fmtN(ratio)+' times its previous value. Find the ratio of new to original '+y+' (nearest option).',g,note+' Divide the two equations. If R is the required ratio, '+fmtN(ratio)+' ≈ '+f+'^('+a+') × R^('+b+'). Hence R ≈ '+g+'.',2)
+continue
+}
+num('Compare two cases. The '+x+' becomes '+f+' times its initial value and the '+y+' becomes '+g+' times its initial value. What is the new '+z+' divided by its original value (nearest ratio)?',ratio,note+' Divide final by initial to cancel the constant. Ratio = '+f+'^('+a+') × '+g+'^('+b+') ≈ '+fmtN(ratio)+'.',2)
+}
+})
+})
+</script><script>
+let root=document.querySelector('main'),scores={},timer,chapter,list,pos,answers,start,active=false,miss
+try{scores=JSON.parse(localStorage.xiPhysics100||'{}')}catch{}
+function show(s){root.innerHTML='<div class=panel><button onclick="home()">← All chapters</button><h2>'+bank[chapter].name+'</h2>'+s+'</div>';scrollTo(0,0)}
+function home(){
+if(active&&!confirm('Leave this attempt and discard your answers?'))return
+active=false;clearInterval(timer)
+root.innerHTML=`<section class=hero><svg viewBox="0 0 360 240" aria-hidden=true><defs><pattern id=g width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#a9dfff" opacity=".16"/></pattern></defs><rect width="360" height="240" fill="url(#g)"/><g transform="translate(180 120) rotate(-20)" stroke="#8baaff" fill="none" stroke-width="1.6">${[0,60,120].map((a,i)=>'<g transform="rotate('+a+')"><ellipse rx="127" ry="44"/><circle cx="'+(i==1?-127:127)+'" r="7" fill="#84f4dc"/></g>').join('')}<circle r="19" fill="#ffbd62" stroke="none"/></g></svg><small>CLASS XI &nbsp; · &nbsp; CHAPTER PRACTICE</small><h1>Physics MCQ Portal</h1><p>Practise theory, concepts, derivations and numericals. Choose a level or take a 10-minute test.</p><b>${Object.keys(scores).filter(k=>Number(k.split("-")[0])<14).length} of 140 tests completed &nbsp; · &nbsp; 1,400 MCQs</b></section><div class=row><h2>Choose a chapter</h2><input type=search placeholder="Search chapters" aria-label="Search chapters" oninput="cards(this.value)"></div><div class=grid id=grid></div><p>Based on NCERT Physics XI, Parts I and II, and the supplied chapter guides. Best scores stay in this browser.</p>`;cards('');scrollTo(0,0)}
+let mode='',selectedType=-1,selectedLevel=-1
+function completed(i){return Array.from({length:10},(_,j)=>scores[i+'-'+j]).filter(n=>n!==undefined).length}
+function cards(term){document.querySelector('#grid').innerHTML=bank.map(({name},i)=>name.toLowerCase().includes(term.trim().toLowerCase())?`<article><div class=row><strong>${'CHAPTER '+String(i+1).padStart(2,'0')}</strong><small>${completed(i)} / 10 tests</small></div><h3>${name}</h3><div class=row><button onclick="notes(${i})">Revise</button><button class=primary onclick="hub(${i})">100 MCQs →</button></div></article>`:'').join('')||'No matching chapter.'}
+function hub(i){
+chapter=i;selectedType=selectedLevel=-1
+show(`<section><div class=row><strong>100 questions · 3 levels</strong><button onclick="notes(${i})">Revision notes</button></div><h3>Chapter tests</h3><p>10 minutes per test. Complete all ten to cover every question once.</p><div class=sets>${Array.from({length:10},(_,j)=>`<button onclick="testSet(${j})">Test ${j+1}<br><small>${i+'-'+j in scores?'Best '+scores[i+'-'+j]+'/10':'10 MCQs'}</small></button>`).join('')}</div></section>
+<section><h3>Focused practice</h3><p>Choose a level, a question type, or both. Practice scores are separate from chapter tests.</p>
+<div class=row><label>Difficulty<select onchange="selectedLevel=+this.value;pool()"><option value="-1">All levels</option>${levels.map((s,j)=>'<option value="'+j+'">'+s+'</option>').join('')}</select></label><label>Question type<select onchange="selectedType=+this.value;pool()"><option value="-1">All types</option>${types.map((s,j)=>'<option value="'+j+'">'+s+'</option>').join('')}</select></label></div><p id=available></p><button id=practice class=primary onclick="practice()">Start practice</button></section>
+<small>Each chapter has 5 theory, 5 concept, 18 derivation and 72 numerical questions. Numerical sets use different values, unknowns and comparisons across six models. Choose the closest numerical answer. Units appear alongside each quantity.</small>`);pool()}
+function pool(){
+let items=bank[chapter].qs.filter(q=>(selectedLevel<0||q[5]===selectedLevel)&&(selectedType<0||q[4]===selectedType))
+document.querySelector('#available').textContent=items.length?items.length+' available · '+Math.min(10,items.length)+' min for '+Math.min(10,items.length)+' questions':'No questions for this combination. Try All levels.'
+document.querySelector('#practice').disabled=!items.length;return items}
+function practice(){mode='';begin(chapter,shuffle(pool()).slice(0,10))}
+function setItems(i,j){return bank[i].qs.filter((q,k)=>k<10?k===j:((k-10)%15*3+Math.floor((k-10)/15)*5)%10===j)}
+function testSet(j){mode=chapter+'-'+j;begin(chapter,setItems(chapter,j))}
+function notes(i){chapter=i;show('<button class=primary onclick="hub('+i+')">Choose a test →</button><h2>Theory and concepts</h2>'+bank[i].qs.slice(0,10).map(([q,a,e,,t])=>`<section><strong>${types[t]}</strong><h3>${q}</h3><b>${a}</b><p>${e}</p></section>`).join('')+'<h2>Formula derivations</h2>'+models[i].map(([ctx,x,y,z,t,k,u,w,why],m)=>{
+let q=bank[i].qs.slice(10+m*15,14+m*15)
+return `<section><h3>${ctx}</h3><p>${why}</p><p>X = ${x}<br>Y = ${y}<br>Z = ${z}</p><strong>${q[0][1]} · K = ${fmtN(t==='r'||t==='v'?Math.sqrt(+k):+k)}</strong><p>X = ${q[1][1]}<br>Y = ${q[2][1]}</p><details><summary>Worked example</summary><p>${q[3][0]}</p>${q[3][2]}</details></section>`}).join('')+'<button class=primary onclick="hub('+i+')">Choose a test →</button>')}
+function shuffle(arr){if(!arr.length)return [];let out=[...arr];for(let i=out.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+function begin(i,qs){chapter=i;list=shuffle(qs).map(([q,a,e,o,t,l,id])=>[q,a,e,shuffle(o),t,l,id]);answers=[];pos=0;active=true;start=Date.now();draw();timer=setInterval(tick,250)}
+function fmt(t){return [Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function tick(){if(!active)return;let left=list.length*60-Math.floor((Date.now()-start)/1000);if(left<=0)return finish(true);document.querySelector('#clock').textContent=fmt(left)+' left'}
+function pick(j){if(Date.now()-start>=60000*list.length)return finish(true);answers[pos]=list[pos][3][j];draw()}
+function draw(){let [q,a,e,o,t]=list[pos];show(`<section><div class=row><strong>${types[t]+' · '+levels[list[pos][5]]} · ${pos+1} of ${list.length}</strong><b id=clock></b></div><progress value="${answers.filter(Boolean).length}" max="${list.length}"></progress><h2>${q}</h2>${o.map((x,j)=>`<button class="choice ${answers[pos]===x?'selected':''}" onclick="pick(${j})">${'ABCD'[j]} &nbsp; ${x}</button>`).join('')}<div class=row><button ${pos?'':'disabled'} onclick="pos--;draw()">Back</button><button class=primary onclick="${pos===list.length-1?'finish(false)':'pos++;draw()'}">${pos===list.length-1?'Submit':'Next →'}</button></div></section>`);tick()}
+function finish(timeout){if(!active)return;let n=list.length,empty=n-answers.filter(Boolean).length;if(!timeout&&empty&&!confirm(empty+' unanswered. Submit anyway?'))return;active=false;clearInterval(timer);miss=list.filter((x,j)=>answers[j]!==x[1]);let score=n-miss.length;if(mode&&n===10){scores[mode]=Math.max(scores[mode]||0,score);try{localStorage.xiPhysics100=JSON.stringify(scores)}catch{}}
+show(`<section><strong>${timeout?'Time is up':'Quiz complete'}</strong><h1>${score} / ${n}</h1><p>Elapsed ${fmt(Math.min(n*60,Math.floor((Date.now()-start)/1000)))} · ${empty} unanswered</p><div class=row>${miss.length?'<button class=primary onclick="mode=String();begin(chapter,miss)">Retry missed ('+miss.length+')</button>':''}<button onclick="hub(chapter)">Chapter tests</button></div></section><h2>Answer review</h2>`+list.map(([q,a,e],j)=>`<section><h3>${j+1}. ${q}</h3>${answers[j]===a?'':'<p class=bad>Your answer · '+(answers[j]||'Skipped')+'</p>'}<b class=good>Correct · ${a}</b><p>${e}</p></section>`).join('')+'<button onclick="home()">All chapters</button>')}
+home()
+</script></html>
