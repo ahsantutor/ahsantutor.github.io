@@ -296,7 +296,7 @@ let root=document.querySelector('main'),scores={},timer,chapter,list,pos,answers
 try{scores=JSON.parse(localStorage.xiPhysics100||'{}')}catch{}
 function show(s){root.innerHTML='<div class=panel><button onclick="home()">← All chapters</button><h2>'+bank[chapter].name+'</h2>'+s+'</div>';scrollTo(0,0)}
 function home(){
-if(active&&!confirm('Leave this attempt and discard your answers?'))return
+if(active)return askSession(true)
 active=false;clearInterval(timer)
 root.innerHTML=`<section class=hero><svg viewBox="0 0 360 240" aria-hidden=true><defs><pattern id=g width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#a9dfff" opacity=".16"/></pattern></defs><rect width="360" height="240" fill="url(#g)"/><g transform="translate(180 120) rotate(-20)" stroke="#8baaff" fill="none" stroke-width="1.6">${[0,60,120].map((a,i)=>'<g transform="rotate('+a+')"><ellipse rx="127" ry="44"/><circle cx="'+(i==1?-127:127)+'" r="7" fill="#84f4dc"/></g>').join('')}<circle r="19" fill="#ffbd62" stroke="none"/></g></svg><small>CLASS XI &nbsp; · &nbsp; CHAPTER PRACTICE</small><h1>Physics MCQ Portal</h1><p>Practise theory, concepts, derivations and numericals. Choose a level or take a 10-minute test.</p><b>${Object.keys(scores).filter(k=>Number(k.split("-")[0])<14).length} of 140 tests completed &nbsp; · &nbsp; 1,400 MCQs</b></section><div class=row><h2>Choose a chapter</h2><input type=search placeholder="Search chapters" aria-label="Search chapters" oninput="cards(this.value)"></div><div class=grid id=grid></div><p>Based on NCERT Physics XI, Parts I and II, and the supplied chapter guides. Best scores stay in this browser.</p>`;cards('');scrollTo(0,0)}
 let mode='',selectedType=-1,selectedLevel=-1
@@ -357,7 +357,7 @@ function feedback(i){
 function draw(){
  let [q,,e,o,t,l]=list[pos],checked=!exam&&answers[pos]!=null,last=pos===list.length-1
  let end=exam?'Submit test':'Finish practice',count=answers.filter(Boolean).length
- let next=last?'finish()':'jump(pos+1)'
+ if(count===list.length&&!exam)end='View results →';let next=last?'finish()':'jump(pos+1)'
  show(`<section><div class=row><strong>${exam?'TEST':'PRACTICE'} · Question ${pos+1} of ${list.length}</strong><b id=clock role=timer></b></div><progress value="${count}" max="${list.length}"></progress><small>${types[t]} · ${levels[l]}</small><h2>${q}</h2>${choices(pos,checked)}
  ${checked?'<div id=explanation>'+feedback(pos)+'</div>':''}
  <div class=row><button ${pos?'':'disabled'} onclick="jump(pos-1)">Previous</button>
@@ -366,13 +366,19 @@ function draw(){
  <p>${exam?'Change any answer before submitting.':'Check each answer to see the explanation. Checked answers are locked.'}</p><button onclick="finish()">${end}</button></section>`);tick()
 }
 function filterReview(value){document.querySelectorAll('[data-result]').forEach(el=>el.hidden=value!=='all'&&el.dataset.result!==value)}
-function finish(){
+function askSession(exit,empty){
+ let card=document.querySelector('#sessionPrompt')
+ if(!card){card=document.createElement('section');card.id='sessionPrompt';root.prepend(card)}
+ card.innerHTML='<h2>'+(exit?'Leave this session?':'Finish with '+empty+' skipped?')+'</h2><p>'+(exit?'You will lose this attempt.':'Unchecked or unanswered questions will count as skipped.')+'</p><div class=row><button onclick="draw()">Keep working</button><button class=primary onclick="'+(exit?'active=false;home()':'finish(true)')+'">'+(exit?'Leave session':'Show results')+'</button></div>'
+ card.scrollIntoView({block:'center'})
+}
+function finish(allowSkipped=false){
  if(!active)return
  let n=list.length,empty=n-answers.filter(Boolean).length
- if(!confirm((exam?'Submit test?':'Finish practice?')+' '+(empty?empty+' '+(exam?'unanswered':'unchecked')+' will count as skipped.':'View your score and solutions.')))return
+ if(empty && !allowSkipped)return askSession(false,empty)
  active=false;clearInterval(timer);miss=list.filter((x,j)=>answers[j]!==x[1]);let score=n-miss.length
  if(mode&&exam&&n===10){scores[mode]=Math.max(scores[mode]||0,score);try{localStorage.xiPhysics100=JSON.stringify(scores)}catch{}}
- show(`<section><strong>${exam?'Test':'Practice'} complete · ${Math.round(score*100/n)}%</strong><h1>${score} / ${n}</h1><p>${score} correct · ${miss.length-empty} incorrect · ${empty} skipped</p><p>Elapsed ${fmt(Math.floor((Date.now()-start)/1000))}</p><div class=row>${miss.length?'<button class=primary onclick="mode=String();begin(chapter,miss,false)">Retry missed ('+miss.length+')</button>':''}<button onclick="hub(chapter)">Chapter tests</button></div></section>
+ show(`<section><strong>${exam?'Test':'Practice'} complete · ${Math.round(score*100/n)}%</strong><h1>${score} / ${n}</h1><p>${score} correct · ${miss.length-empty} incorrect · ${empty} skipped</p><p>Elapsed ${fmt(Math.floor((Date.now()-start)/1000))}</p><div class=row>${miss.length?'<button class=primary onclick="mode=String();begin(chapter,miss,false)">Retry missed ('+miss.length+')</button>':''}<button onclick="hub(chapter)">Chapter tests</button><button onclick="home()">All chapters</button></div></section>
  <div class=row><h2>Answer review</h2><select aria-label="Filter results" onchange="filterReview(this.value)"><option value=all>All questions</option><option value=wrong>Incorrect</option><option value=open>Skipped</option><option value=right>Correct</option></select></div><br>`+list.map(([q],j)=>`<section data-result="${state(j)}"><h3>${j+1}. ${q}</h3>${choices(j,true)}${feedback(j)}</section>`).join('')+'<button onclick="home()">All chapters</button>')
 }
 home()
